@@ -10,9 +10,11 @@ Rather than flattening everything into one table, the implementation preserves r
 
 **Delivered artifacts:** 2 transformation notebooks · 3 managed Silver tables · 6 managed Gold tables · 3 Power BI report pages (**Overview**, **Drugs**, **Reactions**)
 
-![FAERS Power BI report overview](assets/screenshots/powerbi-overview.png)
+<p align="center">
+  <img src="assets/screenshots/powerbi-overview.png" alt="FAERS Power BI report overview" width="760" />
+</p>
 
-*Power BI overview showing reported outcomes, demographic groupings, and a date-based trend. Screenshot to be added.*
+*Power BI overview showing reported outcomes, demographic groupings, and a date-based trend.*
 
 > [!IMPORTANT]
 > **Interpretation and safety:** FAERS/openFDA consists of spontaneous adverse-event reports. Reports may be incomplete, duplicated or revised, affected by reporting bias, and missing information about how many patients used a drug. A report involving a drug and an event **does not establish that the drug caused the event**. Counts, percentages, and apparent patterns shown here are exploratory descriptions of *reported records*, not incidence estimates or comparative safety conclusions. This project is a technical portfolio, not a validated clinical or pharmacovigilance decision system.
@@ -72,8 +74,6 @@ I implemented a layered workflow to:
   />
 </p>
 
-*Architecture diagram to be added. Show source ZIP partitions → Fabric ingestion → Bronze ZIP storage → notebook extraction/staging → Silver Delta tables → Gold Delta tables → Power BI.*
-
 **Logical data flow:**
 
 ```text
@@ -118,9 +118,9 @@ The two notebooks are designed to run **in sequence**, after the required Bronze
 
 ### Fabric pipeline
 
-![Fabric pipeline canvas](assets/screenshots/fabric-pipeline.png)
-
-*Pipeline canvas screenshot to be added.*
+<p align="center">
+  <img src="assets/screenshots/fabric-pipeline.png" alt="Fabric pipeline canvas" width="760" />
+</p>
 
 The `pl_faers_ingestion` pipeline is the ingestion portion of the system. The exported Fabric Data Pipeline definition is the source of truth for its exact activities, expressions, dependencies, and retries. The Bronze-to-Silver notebook separately discovers the `.json.zip` archives present in the Bronze destination, allowing the transformation logic to operate on the files actually staged there rather than relying on a manually assembled list of JSON files.
 
@@ -151,9 +151,9 @@ The Bronze-to-Silver notebook then:
 
 The staging directories are recreated for each run; they are **temporary working storage**, while the raw ZIP archives remain the separate Bronze source. Both Silver and Gold managed tables are written using Delta `overwrite` with schema overwrite, so this implementation is a **full-rebuild workflow**, not a documented incremental merge/upsert implementation.
 
-![Bronze Lakehouse files and export partitions](assets/screenshots/bronze-files.png)
-
-*Bronze storage screenshot to be added; ideally show source-period/export-date folders and downloaded ZIPs.*
+<p align="center">
+  <img src="assets/screenshots/bronze-files.png" alt="Bronze Lakehouse files and export partitions" width="760" />
+</p>
 
 **Design rationale:** preserving the original archives makes it possible to inspect source documents and rerun transformations, while retaining source-file paths downstream helps trace suspicious records back to their input files.
 
@@ -187,17 +187,17 @@ The indexed drug and reaction rows use `posexplode`, preserving the ordinal `dru
 - Source strings remain largely compatible with openFDA conventions in Silver, while consistently named and interpreted fields are created in Gold.
 - Date strings in `yyyyMMdd` form are parsed into `receipt_date`, `received_date`, and `transmission_date`.
 
-![Silver tables or example parsed records](assets/screenshots/silver-tables.png)
-
-*Silver-table screenshot to be added.*
+<p align="center">
+  <img src="assets/screenshots/silver-tables.png" alt="Silver tables or example parsed records" width="760" />
+</p>
 
 ## 5. Gold: analytical model
 
 The Silver-to-Gold notebook builds six managed Delta tables for analytical use:
 
-![Gold model / Power BI relationships](assets/diagrams/star-schema.png)
-
-*Star-schema or Power BI model screenshot to be added. Label fact grains and relationship keys.*
+<p align="center">
+  <img src="assets/diagrams/star-schema.png" alt="Gold model / Power BI relationships" width="720" />
+</p>
 
 | Gold table | Type | Grain / purpose |
 |---|---|---|
@@ -250,10 +250,12 @@ The source contains multiple *different* concepts of a fatal outcome. The report
 
 `death_evidence_reconciled` is an **exploratory combined indicator**, not a clinical adjudication of cause of death or proof of drug causality. Preserving the disagreement separately makes the data-quality issue auditable.
 
-![Death-indicator reconciliation](assets/screenshots/data-quality1.png)
-![Death-indicator reconciliation](assets/screenshots/data-quality2.png)
-
-*Screenshot to be added: show the derived flags and the source-data disagreement they reveal.*
+<p align="center">
+  <img src="assets/screenshots/data-quality1.png" alt="Death-indicator reconciliation" width="760" />
+</p>
+<p align="center">
+  <img src="assets/screenshots/data-quality2.png" alt="Death-indicator reconciliation" width="760" />
+</p>
 
 ## 6. Power BI report
 
@@ -261,19 +263,25 @@ The supplied Power BI report contains **three pages**, providing multiple views 
 
 ### Overview
 
-![Overview report page](assets/screenshots/powerbi-page-1.png)
+<p align="center">
+  <img src="assets/screenshots/powerbi-page-1.png" alt="Overview report page" width="760" />
+</p>
 
 The Overview page presents summary cards for reported outcomes (including serious reports, death, hospitalization, and follow-up categories), an age-group bar chart, and a monthly line chart segmented by report-outcome group. A date-role selector permits a date-oriented view of the reporting history. These are **counts or proportions of records in the selected reporting context**, not population-level adverse-event rates.
 
 ### Drugs
 
-![Drugs report page](assets/screenshots/powerbi-overview.png)
+<p align="center">
+  <img src="assets/screenshots/powerbi-overview.png" alt="Drugs report page" width="760" />
+</p>
 
 The Drugs page provides a ranked drug chart and a detail table using normalized medicinal-product names. The report includes measures for drug-related report-version counts and outcome-specific counts/rates, with filters for **age group**, **drug role** (for example, suspect versus concomitant), and **report outcome**. It supports exploration of which drugs occur in the selected FAERS records; the co-occurrence of a drug and an outcome **must not be interpreted as causation**.
 
 ### Reactions
 
-![Reactions report page](assets/screenshots/powerbi-page-3.png)
+<p align="center">
+  <img src="assets/screenshots/powerbi-page-3.png" alt="Reactions report page" width="760" />
+</p>
 
 The Reactions page provides a ranked chart and detail table of normalized MedDRA reaction terms. Measures include report counts containing a reaction and outcome-specific counts/rates, with age-group, drug-role, and report-outcome filtering. These visuals help explore **what reactions were reported** and how their associated records are distributed across the selected categories.
 
@@ -319,9 +327,9 @@ Both notebooks write **managed Delta tables** using overwrite semantics, reload 
 4. **Make mismatches observable.** The fatal-outcome reconciliation keeps the original signals and exposes their disagreement instead of silently replacing one with the other.
 5. **Validate risky input handling.** Archive integrity checks and path-traversal protection are included before extracting downloaded ZIP files.
 
-![Example validation output](assets/screenshots/validation-output.png)
-
-*Screenshot to be added: show an actual notebook validation output or a table containing key checks.*
+<p align="center">
+  <img src="assets/screenshots/validation-output.png" alt="Example validation output" width="760" />
+</p>
 
 ## 8. Results and project scope
 
@@ -377,8 +385,8 @@ FDA_Adverse_Event_Analytics/
 │       ├── faers_analytics.Report/
 │       └── faers_analytics.SemanticModel/
 └── assets/
-    ├── screenshots/       # README images to add
-    └── diagrams/          # README diagrams to add
+    ├── screenshots/       # Report and Fabric screenshots
+    └── diagrams/          # Architecture and data-model diagrams
 ```
 
 The layout above reflects the intended workspace/Git organization shown during development; the exact generated folder names should be taken from the current repository. Additional documentation and a source-field rename map may be placed in `docs/` if included in the published repository.
@@ -444,4 +452,3 @@ The notebooks contain environment-specific Fabric workspace/Lakehouse references
 
 **Author:** Mason Nugent  
 **Repository:** [FDA_Adverse_Event_Analytics](https://github.com/masoncnugent/FDA_Adverse_Event_Analytics)
-
