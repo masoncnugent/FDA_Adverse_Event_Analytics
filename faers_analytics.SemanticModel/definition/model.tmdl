@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_date","dim_drug","dim_reaction","fact_report","fact_report_drug","fact_report_reaction","_measures","age_sort"]
+
+annotation PBI_ProTooling = ["CalcGroup"]
+
+ref table dim_date
+ref table DateTableTemplate_524fac7d-8a49-4130-b31c-60c55bd233ce
+ref table LocalDateTable_94b4aab4-8513-4c15-8e45-383181cd2abf
+ref table dim_drug
+ref table dim_reaction
+ref table fact_report
+ref table LocalDateTable_bbed722a-5224-465f-97e5-f4af31018e76
+ref table LocalDateTable_a99dc251-ec11-495a-94c1-534deb2673e1
+ref table LocalDateTable_fb4804bd-3d1d-4a29-9843-b5a2c1d4beb5
+ref table LocalDateTable_9bd68b3d-5fbc-4681-b25e-e5c571d3c40d
+ref table fact_report_drug
+ref table fact_report_reaction
+ref table _measures
+ref table date_role_group
+ref table age_sort
+ref table report_outcome_group
+ref table LocalDateTable_74646693-7678-4cef-a465-760a2c5314a0
+ref table LocalDateTable_f6ec16bc-69b9-41e5-a9a7-8e6e3113dd7b
+
+ref cultureInfo en-US
+

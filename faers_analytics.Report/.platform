@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "faers_analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "71aa8d08-2723-83c9-42d4-2dc7f2784eba"
+  }
+}

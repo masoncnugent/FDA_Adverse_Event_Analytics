@@ -1,0 +1,69 @@
+relationship 72e2b3f0-a5b5-4546-b00c-bc1aed4fced1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.date
+	toColumn: LocalDateTable_94b4aab4-8513-4c15-8e45-383181cd2abf.Date
+
+relationship f07713d0-c992-4f1a-94e3-3eab22a59e7c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_report.received_date
+	toColumn: LocalDateTable_bbed722a-5224-465f-97e5-f4af31018e76.Date
+
+relationship 9c5bffcd-0255-4ef2-a9bc-2bb1f733d663
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_report.receipt_date
+	toColumn: LocalDateTable_a99dc251-ec11-495a-94c1-534deb2673e1.Date
+
+relationship 471420d9-5e2b-44ad-a5f3-8823703c9d98
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_report.transmission_date
+	toColumn: LocalDateTable_fb4804bd-3d1d-4a29-9843-b5a2c1d4beb5.Date
+
+relationship f0ee02ec-ce9c-4e73-80fa-37a9d511ca8e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_report._silver_ingested_at
+	toColumn: LocalDateTable_9bd68b3d-5fbc-4681-b25e-e5c571d3c40d.Date
+
+relationship AutoDetected_7d574fb1-c517-4049-9c22-5f414ac1d698
+	fromColumn: fact_report_drug.drug_key
+	toColumn: dim_drug.drug_key
+
+relationship AutoDetected_ec70709d-b224-4d4c-bdd1-9c1d58a344cf
+	fromColumn: fact_report_reaction.reaction_key
+	toColumn: dim_reaction.reaction_key
+
+relationship AutoDetected_41293856-01d6-4ad1-8415-4f454ce7202a
+	fromColumn: fact_report_drug.report_version_id
+	toColumn: fact_report.report_version_id
+
+relationship AutoDetected_5946a1da-4fe1-4d08-8aab-73b6f1725e93
+	fromColumn: fact_report_reaction.report_version_id
+	toColumn: fact_report.report_version_id
+
+relationship e520c7e7-d056-ccea-4913-82fcd1c0221f
+	fromColumn: fact_report.received_date_key
+	toColumn: dim_date.date_key
+
+relationship c7090a62-6d2d-b25e-6036-b057c6936d60
+	isActive: false
+	fromColumn: fact_report.receipt_date_key
+	toColumn: dim_date.date_key
+
+relationship 00c6e83d-77c8-de82-4237-62f261160a2e
+	isActive: false
+	fromColumn: fact_report.transmission_date_key
+	toColumn: dim_date.date_key
+
+relationship f99e42e9-57fc-4522-9c45-fe8305b00f5a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_report_drug._silver_ingested_at
+	toColumn: LocalDateTable_74646693-7678-4cef-a465-760a2c5314a0.Date
+
+relationship 2d2b01ce-5aff-4076-9451-74d4773cdf35
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_report_reaction._silver_ingested_at
+	toColumn: LocalDateTable_f6ec16bc-69b9-41e5-a9a7-8e6e3113dd7b.Date
+
+relationship ca20b47f-75ef-1a69-f2b8-7b7f56f207f5
+	fromColumn: fact_report.age_group_display
+	toColumn: age_sort.age_group
+

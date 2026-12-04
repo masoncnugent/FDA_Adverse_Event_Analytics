@@ -1,0 +1,113 @@
+table fact_report_reaction
+	lineageTag: acdbc074-4d15-4d45-969c-f0530cb08c5d
+
+	column report_version_id
+		dataType: string
+		isHidden
+		lineageTag: b718b2d3-c884-48c4-b69e-ef12db5b0d7e
+		summarizeBy: none
+		sourceColumn: report_version_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column reaction_index
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dcafee0d-4555-493a-a2e0-c2691ef3a54f
+		summarizeBy: sum
+		sourceColumn: reaction_index
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column reaction_key
+		dataType: string
+		isHidden
+		lineageTag: 78c00889-8f40-4080-86f5-de1dc534d202
+		summarizeBy: none
+		sourceColumn: reaction_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column reaction_term_normalized
+		dataType: string
+		isHidden
+		lineageTag: f97861aa-5429-4e3a-8bee-337ddf612003
+		summarizeBy: none
+		sourceColumn: reaction_term_normalized
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column reaction_outcome_description
+		dataType: string
+		lineageTag: 19c2d2b7-0ef9-4eba-aeca-bc942efb0c68
+		summarizeBy: none
+		sourceColumn: reaction_outcome_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column reaction_meddra_pt
+		dataType: string
+		lineageTag: 3415c2a5-ef81-47e3-927d-e103b8a21a00
+		summarizeBy: none
+		sourceColumn: reaction_meddra_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column reaction_meddra_version_pt
+		dataType: string
+		lineageTag: ff94995e-a829-4839-b5c6-bbafc013ed34
+		summarizeBy: none
+		sourceColumn: reaction_meddra_version_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column reaction_outcome
+		dataType: string
+		lineageTag: 07073a8d-8546-4fe4-85de-d517db7db9fa
+		summarizeBy: none
+		sourceColumn: reaction_outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column _source_file
+		dataType: string
+		lineageTag: 01d9a680-e62a-420e-8be9-d6d618517712
+		summarizeBy: none
+		sourceColumn: _source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column _silver_ingested_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 07b97e7d-cb18-49b7-97bc-531b186d2fc4
+		summarizeBy: none
+		sourceColumn: _silver_ingested_at
+
+		variation Variation
+			isDefault
+			relationship: 2d2b01ce-5aff-4076-9451-74d4773cdf35
+			defaultHierarchy: LocalDateTable_f6ec16bc-69b9-41e5-a9a7-8e6e3113dd7b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_report_reaction = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ipffj3dlbpxu3p6hnqbit54o4i-dvmqr5uylyfe3duezrav63hzqa.datawarehouse.fabric.microsoft.com", "lh_faers_gold"),
+				    dbo_fact_report_reaction = Source{[Schema="dbo",Item="fact_report_reaction"]}[Data]
+				in
+				    dbo_fact_report_reaction
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,51 @@
+table dim_reaction
+	lineageTag: daa969ca-57c8-4dd0-8d3d-e17ef9de8b6b
+
+	column reaction_key
+		dataType: string
+		isHidden
+		lineageTag: 44e22c5b-2c50-4ac9-8b45-b1c9ea40044b
+		summarizeBy: none
+		sourceColumn: reaction_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column reaction_term_normalized
+		dataType: string
+		lineageTag: 4530aee7-cabf-425c-ba24-5d837ca7104c
+		summarizeBy: none
+		sourceColumn: reaction_term_normalized
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column reaction_meddra_pt
+		dataType: string
+		lineageTag: 7482de6e-6d6c-4ecf-9825-ec06ed31ed2a
+		summarizeBy: none
+		sourceColumn: reaction_meddra_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column reaction_meddra_version_pt
+		dataType: string
+		lineageTag: 6d4da148-6746-40ef-93ae-4bb1ccf61797
+		summarizeBy: none
+		sourceColumn: reaction_meddra_version_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_reaction = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ipffj3dlbpxu3p6hnqbit54o4i-dvmqr5uylyfe3duezrav63hzqa.datawarehouse.fabric.microsoft.com", "lh_faers_gold"),
+				    dbo_dim_reaction = Source{[Schema="dbo",Item="dim_reaction"]}[Data]
+				in
+				    dbo_dim_reaction
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,167 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "WebActivity",
+        "typeProperties": {
+          "method": "GET",
+          "relativeUrl": "download.json",
+          "headers": {}
+        },
+        "externalReferences": {
+          "connection": "9f02ddef-52f6-4764-b641-a14cb89317e7"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Get_openFDA_manifest",
+        "dependsOn": []
+      },
+      {
+        "type": "Filter",
+        "typeProperties": {
+          "items": {
+            "value": "@activity('Get_openFDA_manifest').output.results[pipeline().parameters.p_category][pipeline().parameters.p_endpoint].partitions",
+            "type": "Expression"
+          },
+          "condition": {
+            "value": "@or(\n    empty(pipeline().parameters.p_partition_filter),\n    contains(\n        item().display_name,\n        pipeline().parameters.p_partition_filter\n    )\n)",
+            "type": "Expression"
+          }
+        },
+        "name": "Filter_FAERS_partitions",
+        "dependsOn": [
+          {
+            "activity": "Get_openFDA_manifest",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "batchCount": 2,
+          "items": {
+            "value": "@take(\n    activity('Filter_FAERS_partitions').output.value,\n    pipeline().parameters.p_partition_count\n)",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Copy",
+              "typeProperties": {
+                "source": {
+                  "type": "BinarySource",
+                  "formatSettings": {
+                    "type": "BinaryReadSettings"
+                  },
+                  "storeSettings": {
+                    "type": "HttpReadSettings",
+                    "requestMethod": "GET"
+                  },
+                  "datasetSettings": {
+                    "type": "Binary",
+                    "typeProperties": {
+                      "location": {
+                        "type": "HttpServerLocation",
+                        "relativeUrl": {
+                          "value": "@replace(string(item().file),'https://download.open.fda.gov/','')",
+                          "type": "Expression"
+                        }
+                      }
+                    },
+                    "externalReferences": {
+                      "connection": "ca5a04df-a1f6-4904-b698-be9b0a5efdd3"
+                    },
+                    "annotations": []
+                  }
+                },
+                "sink": {
+                  "type": "BinarySink",
+                  "storeSettings": {
+                    "type": "AzureBlobStorageWriteSettings"
+                  },
+                  "datasetSettings": {
+                    "type": "Binary",
+                    "typeProperties": {
+                      "location": {
+                        "type": "LakehouseLocation",
+                        "folderPath": {
+                          "value": "@concat(pipeline().parameters.p_target_folder,'/',pipeline().parameters.p_category,'/',pipeline().parameters.p_endpoint,'/export_date=',string(activity('Get_openFDA_manifest').output.results[pipeline().parameters.p_category][pipeline().parameters.p_endpoint].export_date),'/source_period=',substring(string(item()['file']),length(concat('https://download.open.fda.gov/',pipeline().parameters.p_category,'/',pipeline().parameters.p_endpoint,'/')),sub(lastIndexOf(string(item()['file']),'/'),length(concat('https://download.open.fda.gov/',pipeline().parameters.p_category,'/',pipeline().parameters.p_endpoint,'/')))))",
+                          "type": "Expression"
+                        },
+                        "fileName": {
+                          "value": "@substring(\n    string(item()['file']),\n    add(lastIndexOf(string(item()['file']),'/'),1),\n    sub(\n        length(string(item()['file'])),\n        add(lastIndexOf(string(item()['file']),'/'),1)\n    )\n)",
+                          "type": "Expression"
+                        }
+                      }
+                    },
+                    "linkedService": {
+                      "name": "lh_faers_bronze",
+                      "properties": {
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "artifactId": "e31ef34a-df79-a8fe-4819-e6855961a181",
+                          "workspaceId": "00000000-0000-0000-0000-000000000000",
+                          "rootFolder": "Files"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "annotations": []
+                  }
+                },
+                "enableStaging": false
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Copy_FAERS_data",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "ForEach_json_entry",
+        "dependsOn": [
+          {
+            "activity": "Filter_FAERS_partitions",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "p_category": {
+        "type": "string",
+        "defaultValue": "drug"
+      },
+      "p_endpoint": {
+        "type": "string",
+        "defaultValue": "event"
+      },
+      "p_partition_filter": {
+        "type": "string",
+        "defaultValue": "2026 Q1 (part"
+      },
+      "p_target_folder": {
+        "type": "string",
+        "defaultValue": "bronze/openfda"
+      },
+      "p_partition_count": {
+        "type": "int",
+        "defaultValue": 3
+      }
+    }
+  }
+}

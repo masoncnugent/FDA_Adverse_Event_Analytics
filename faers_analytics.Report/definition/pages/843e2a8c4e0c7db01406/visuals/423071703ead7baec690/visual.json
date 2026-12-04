@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "423071703ead7baec690",
+  "position": {
+    "x": 712.14285714285722,
+    "y": 443.57142857142861,
+    "z": 4000,
+    "height": 276.42857142857144,
+    "width": 460.00000000000006,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_reaction"
+                    }
+                  },
+                  "Property": "reaction_term_normalized"
+                }
+              },
+              "queryRef": "dim_reaction.reaction_term_normalized",
+              "nativeQueryRef": "Reaction",
+              "displayName": "Reaction"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Reaction Outcome Table Count"
+                }
+              },
+              "queryRef": "_measures.Reaction Outcome Table Count",
+              "nativeQueryRef": "Count",
+              "displayName": "Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Reaction Outcome Table Rate"
+                }
+              },
+              "queryRef": "_measures.Reaction Outcome Table Rate",
+              "nativeQueryRef": "Rate",
+              "displayName": "Rate"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_measures"
+                  }
+                },
+                "Property": "Reaction Outcome Table Count"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "322.47635135406233D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_reaction.reaction_term_normalized"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "60.84867535322185D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_measures.Reaction Outcome Table Rate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "53.33885394857942D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_measures.Reaction Outcome Table Count"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "95ca8cf9b0ddec7cad67",
+        "ordinal": 0,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Report Count Containing Drug"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "b48703a19b690ce7a97c",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_drug"
+              }
+            },
+            "Property": "medicinalproduct"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "b9778d94132d5870084c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_reaction"
+              }
+            },
+            "Property": "reaction_term_normalized"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b6ad121f45ecbed40220",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Reaction Outcome Table Count"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d9f2c891d501890a27c1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Reaction Outcome Table Rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

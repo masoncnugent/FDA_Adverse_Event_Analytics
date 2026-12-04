@@ -1,0 +1,45 @@
+table age_sort
+	lineageTag: ba593951-80f6-4d8d-b416-280e577cd5e5
+
+	column age_group
+		dataType: string
+		isHidden
+		lineageTag: e730c0f8-fd4e-48c3-be06-466a18255a32
+		summarizeBy: none
+		sourceColumn: age_group
+		sortByColumn: sort_order
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ac13040a-0e12-4dc3-973b-ce6a11987cf1
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition age_sort = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Lcq7CoAwDEDRf8ns4ttVRMHFzal0EBtRDCloRfx7Y3A8l2sMdB7DdUIEMdjIwICep4DiRN3zMnEQpspm3ciJMlXtPOE5ow75ny76VKhacnjQIy7VI+/sbxZXYO0L", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t, Column2 = _t]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"Column1", type text}, {"Column2", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed column type",{{"Column1", "age_group"}, {"Column2", "sort_order"}})
+				in
+				  #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

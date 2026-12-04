@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "a7abc1a0a4072e9da6c1",
+  "position": {
+    "x": 604.61538461538464,
+    "y": 0,
+    "z": 0,
+    "height": 446.25,
+    "width": 675,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_drug"
+                    }
+                  },
+                  "Property": "medicinal_product_normalized"
+                }
+              },
+              "queryRef": "dim_drug.medicinal_product_normalized",
+              "nativeQueryRef": "Drug",
+              "active": true,
+              "displayName": "Drug"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Drug Outcome Chart Sort By Count"
+                }
+              },
+              "queryRef": "_measures.Drug Outcome Sort Count",
+              "nativeQueryRef": "Drug Outcome Chart Sort By Count"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Report Count Containing Drug"
+                }
+              },
+              "queryRef": "_Measures.Report Versions Containing Drug",
+              "nativeQueryRef": "Report Count",
+              "displayName": "Report Count"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_measures"
+                  }
+                },
+                "Property": "Drug Outcome Chart Sort By Count"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Drug Outcome Chart Title"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ef1dd184e9d09107cc32",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_drug"
+              }
+            },
+            "Property": "medicinal_product_normalized"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2fc30fc7770d9ce1cc2a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Drug Outcome Chart Sort By Count"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "af7181e280a96eb72410",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Report Count Containing Drug"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

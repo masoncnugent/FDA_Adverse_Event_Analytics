@@ -1,0 +1,247 @@
+table report_outcome_group
+	lineageTag: ed123f45-d1ea-4849-b17b-3e9fa8e30482
+
+	calculationGroup
+		precedence: 1
+
+		calculationItem 'Death Count' =
+				IF(
+				    ISSELECTEDMEASURE(
+				        [Report Count],
+				        [Report Count Containing Drug],
+				        [Report Count Containing Reaction]
+				    ),
+				    CALCULATE(
+				        SELECTEDMEASURE(),
+				        KEEPFILTERS(
+				            fact_report[involved_death] = TRUE()
+				        )
+				    ),
+				    SELECTEDMEASURE()
+				)
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
+
+		calculationItem 'Death Rate' =
+				IF(
+				    ISSELECTEDMEASURE(
+				        [Report Count],
+				        [Report Count Containing Drug],
+				        [Report Count Containing Reaction]
+				    ),
+				    VAR Denominator =
+				        SELECTEDMEASURE()
+				
+				    VAR Numerator =
+				        CALCULATE(
+				            SELECTEDMEASURE(),
+				            KEEPFILTERS(
+				                fact_report[involved_death] = TRUE()
+				            )
+				        )
+				
+				    RETURN
+				        DIVIDE(
+				            Numerator,
+				            Denominator
+				        ),
+				    SELECTEDMEASURE()
+				)
+
+			formatStringDefinition =
+					IF(
+					    ISSELECTEDMEASURE(
+					        [Report Count],
+					        [Report Count Containing Drug],
+					        [Report Count Containing Reaction]
+					    ),
+					    "0.00%",
+					    SELECTEDMEASUREFORMATSTRING()
+					)
+
+		calculationItem 'Serious Count' =
+				IF(
+				    ISSELECTEDMEASURE(
+				        [Report Count],
+				        [Report Count Containing Drug],
+				        [Report Count Containing Reaction]
+				    ),
+				    CALCULATE(
+				        SELECTEDMEASURE(),
+				        KEEPFILTERS(
+				            fact_report[is_serious] = TRUE()
+				        )
+				    ),
+				    SELECTEDMEASURE()
+				)
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
+
+		calculationItem 'Serious Rate' =
+				IF(
+				    ISSELECTEDMEASURE(
+				        [Report Count],
+				        [Report Count Containing Drug],
+				        [Report Count Containing Reaction]
+				    ),
+				    VAR Denominator =
+				        SELECTEDMEASURE()
+				
+				    VAR Numerator =
+				        CALCULATE(
+				            SELECTEDMEASURE(),
+				            KEEPFILTERS(
+				                fact_report[is_serious] = TRUE()
+				            )
+				        )
+				
+				    RETURN
+				        DIVIDE(
+				            Numerator,
+				            Denominator
+				        ),
+				    SELECTEDMEASURE()
+				)
+
+			formatStringDefinition =
+					IF(
+					    ISSELECTEDMEASURE(
+					        [Report Count],
+					        [Report Count Containing Drug],
+					        [Report Count Containing Reaction]
+					    ),
+					    "0.00%",
+					    SELECTEDMEASUREFORMATSTRING()
+					)
+
+		calculationItem 'Hospitalization Rate' =
+				IF(
+				    ISSELECTEDMEASURE(
+				        [Report Count],
+				        [Report Count Containing Drug],
+				        [Report Count Containing Reaction]
+				    ),
+				    VAR Denominator =
+				        SELECTEDMEASURE()
+				
+				    VAR Numerator =
+				        CALCULATE(
+				            SELECTEDMEASURE(),
+				            KEEPFILTERS(
+				                fact_report[involved_hospitalization] = TRUE()
+				            )
+				        )
+				
+				    RETURN
+				        DIVIDE(
+				            Numerator,
+				            Denominator
+				        ),
+				    SELECTEDMEASURE()
+				)
+
+			formatStringDefinition =
+					IF(
+					    ISSELECTEDMEASURE(
+					        [Report Count],
+					        [Report Count Containing Drug],
+					        [Report Count Containing Reaction]
+					    ),
+					    "0.00%",
+					    SELECTEDMEASUREFORMATSTRING()
+					)
+
+		calculationItem 'Hospitalization Count' =
+				IF(
+				    ISSELECTEDMEASURE(
+				        [Report Count],
+				        [Report Count Containing Drug],
+				        [Report Count Containing Reaction]
+				    ),
+				    CALCULATE(
+				        SELECTEDMEASURE(),
+				        KEEPFILTERS(
+				            fact_report[involved_hospitalization] = TRUE()
+				        )
+				    ),
+				    SELECTEDMEASURE()
+				)
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
+
+		calculationItem 'Follow-Up Count' =
+				IF(
+				    ISSELECTEDMEASURE(
+				        [Report Count],
+				        [Report Count Containing Drug],
+				        [Report Count Containing Reaction]
+				    ),
+				    CALCULATE(
+				        SELECTEDMEASURE(),
+				        KEEPFILTERS(
+				            fact_report[had_follow_up] = TRUE()
+				        )
+				    ),
+				    SELECTEDMEASURE()
+				)
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
+
+		calculationItem 'Follow-Up Rate' =
+				IF(
+				    ISSELECTEDMEASURE(
+				        [Report Count],
+				        [Report Count Containing Drug],
+				        [Report Count Containing Reaction]
+				    ),
+				    VAR Denominator =
+				        SELECTEDMEASURE()
+				
+				    VAR Numerator =
+				        CALCULATE(
+				            SELECTEDMEASURE(),
+				            KEEPFILTERS(
+				                fact_report[had_follow_up] = TRUE()
+				            )
+				        )
+				
+				    RETURN
+				        DIVIDE(
+				            Numerator,
+				            Denominator
+				        ),
+				    SELECTEDMEASURE()
+				)
+
+			formatStringDefinition =
+					IF(
+					    ISSELECTEDMEASURE(
+					        [Report Count],
+					        [Report Count Containing Drug],
+					        [Report Count Containing Reaction]
+					    ),
+					    "0.00%",
+					    SELECTEDMEASUREFORMATSTRING()
+					)
+
+	column 'Report Outcome'
+		dataType: string
+		lineageTag: fe7af0fe-6591-4d64-89d5-b390bbf43ff0
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 0334df71-261c-4a57-8b96-61dbe481c3e8
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition report_outcome_group = calculationGroup
+		mode: import
+

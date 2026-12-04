@@ -1,0 +1,380 @@
+table fact_report
+	lineageTag: 08884c82-e7bc-408f-84ad-886a0ca5041e
+
+	column report_version_id
+		dataType: string
+		isHidden
+		lineageTag: c73ae785-711d-4051-9ce1-ddf34bb61251
+		summarizeBy: none
+		sourceColumn: report_version_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_version_number
+		dataType: int64
+		formatString: 0
+		lineageTag: f1df392a-5b5d-428d-8745-f9894b5030ce
+		summarizeBy: sum
+		sourceColumn: report_version_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3627e768-e1a8-407f-97b2-969a893d95b7
+		summarizeBy: none
+		sourceColumn: received_date
+
+		variation Variation
+			isDefault
+			relationship: f07713d0-c992-4f1a-94e3-3eab22a59e7c
+			defaultHierarchy: LocalDateTable_bbed722a-5224-465f-97e5-f4af31018e76.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column received_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20c161c8-4240-465a-9a73-58014d60cff9
+		summarizeBy: none
+		sourceColumn: received_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column receipt_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0d661a8b-c158-4976-be17-0a7f91ab4b44
+		summarizeBy: none
+		sourceColumn: receipt_date
+
+		variation Variation
+			isDefault
+			relationship: 9c5bffcd-0255-4ef2-a9bc-2bb1f733d663
+			defaultHierarchy: LocalDateTable_a99dc251-ec11-495a-94c1-534deb2673e1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column receipt_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09312ff4-31db-467a-9677-7f80d276cdc6
+		summarizeBy: sum
+		sourceColumn: receipt_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column transmission_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e8ddcf62-9b15-409b-a5b9-184221aef958
+		summarizeBy: none
+		sourceColumn: transmission_date
+
+		variation Variation
+			isDefault
+			relationship: 471420d9-5e2b-44ad-a5f3-8823703c9d98
+			defaultHierarchy: LocalDateTable_fb4804bd-3d1d-4a29-9843-b5a2c1d4beb5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column transmission_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 70645b83-4717-4139-9ad6-298dcbabbc8a
+		summarizeBy: sum
+		sourceColumn: transmission_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column had_follow_up
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dc6ca52a-58ac-4f3e-a2c6-bf1b4b379bb4
+		summarizeBy: none
+		sourceColumn: had_follow_up
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_to_latest_information
+		dataType: int64
+		formatString: 0
+		lineageTag: 352b7866-7e16-4325-8c48-da0fc37cba80
+		summarizeBy: sum
+		sourceColumn: days_to_latest_information
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_onset_age
+		dataType: double
+		lineageTag: 913e3dd5-f4dc-45ef-aa6b-aedd2f30ab98
+		summarizeBy: sum
+		sourceColumn: patient_onset_age
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column patient_age_years
+		dataType: double
+		lineageTag: 49b3e15e-07df-4b2a-9b2d-82c84ea84d41
+		summarizeBy: sum
+		sourceColumn: patient_age_years
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reported_age_group
+		dataType: string
+		lineageTag: bc5abaf8-1fb6-46db-955e-d42f4a2522e2
+		summarizeBy: none
+		sourceColumn: reported_age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column derived_age_group
+		dataType: string
+		lineageTag: f7ff1970-dc48-448d-a821-c2dbe2cae214
+		summarizeBy: none
+		sourceColumn: derived_age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column analysis_age_group
+		dataType: string
+		lineageTag: e8008779-dba4-4dbd-a540-18d448907ccb
+		summarizeBy: none
+		sourceColumn: analysis_age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group_source
+		dataType: string
+		lineageTag: 093fd4e0-ae3e-4938-ae59-77f38b5a78ca
+		summarizeBy: none
+		sourceColumn: age_group_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_weight
+		dataType: double
+		lineageTag: 5553ca55-d496-4f73-b709-505c8c7d37ae
+		summarizeBy: sum
+		sourceColumn: patient_weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_serious
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b33fb3b9-0080-44fb-a13a-2d323a6f410c
+		summarizeBy: none
+		sourceColumn: is_serious
+
+		annotation SummarizationSetBy = Automatic
+
+	column involved_death
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f13336c6-f678-4e22-8c05-539b275b0322
+		summarizeBy: none
+		sourceColumn: involved_death
+
+		annotation SummarizationSetBy = Automatic
+
+	column involved_hospitalization
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4681861b-8507-4e9b-8cd7-207c6fef327b
+		summarizeBy: none
+		sourceColumn: involved_hospitalization
+
+		annotation SummarizationSetBy = Automatic
+
+	column was_life_threatening
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3d488ffb-b707-4232-8514-165d08e955a0
+		summarizeBy: none
+		sourceColumn: was_life_threatening
+
+		annotation SummarizationSetBy = Automatic
+
+	column involved_disability
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0b107bf5-ddd0-47cd-9c2b-fad63fc5cb37
+		summarizeBy: none
+		sourceColumn: involved_disability
+
+		annotation SummarizationSetBy = Automatic
+
+	column involved_congenital_anomaly
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6ac9d3f5-612f-4dda-b26f-b230f490d17a
+		summarizeBy: none
+		sourceColumn: involved_congenital_anomaly
+
+		annotation SummarizationSetBy = Automatic
+
+	column involved_other_serious_outcome
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b1269fec-7fbf-48d4-a5b7-3257dffc1848
+		summarizeBy: none
+		sourceColumn: involved_other_serious_outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column _source_file
+		dataType: string
+		isHidden
+		lineageTag: d281fff1-3272-478c-85e8-033ed59d3de7
+		summarizeBy: none
+		sourceColumn: _source_file
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column _silver_ingested_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: a31717a2-2c77-4f06-9231-7b75780ebb80
+		summarizeBy: none
+		sourceColumn: _silver_ingested_at
+
+		variation Variation
+			isDefault
+			relationship: f0ee02ec-ce9c-4e73-80fa-37a9d511ca8e
+			defaultHierarchy: LocalDateTable_9bd68b3d-5fbc-4681-b25e-e5c571d3c40d.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group_display
+		dataType: string
+		lineageTag: 426a1b30-a65e-4391-8afe-248be6f75e5f
+		summarizeBy: none
+		sourceColumn: age_group_display
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_fatal_reaction_outcome
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f8af6acf-3f5a-4148-8818-3dcc51b05fb8
+		summarizeBy: none
+		sourceColumn: has_fatal_reaction_outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column fatal_outcome_without_death_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7f8453eb-d95f-42ca-b742-8b871804162f
+		summarizeBy: none
+		sourceColumn: fatal_outcome_without_death_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column death_evidence_reconciled
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ac1b32d3-e691-4092-b400-f6e0a62fcf0f
+		summarizeBy: none
+		sourceColumn: death_evidence_reconciled
+
+		annotation SummarizationSetBy = Automatic
+
+	column safety_report_id
+		dataType: string
+		lineageTag: bd04a2c4-84b9-4d4a-8914-771d44be65d5
+		summarizeBy: none
+		sourceColumn: safety_report_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_type
+		dataType: string
+		lineageTag: cbd222ea-a9ce-424f-8755-6f7dfb3f8a3b
+		summarizeBy: none
+		sourceColumn: report_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column occurrence_country
+		dataType: string
+		lineageTag: 57c6b7e7-1023-4c13-80ed-af09c2f77dff
+		summarizeBy: none
+		sourceColumn: occurrence_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_source_country
+		dataType: string
+		lineageTag: b6fe8b7b-69fb-48a5-af30-2bb2c022b599
+		summarizeBy: none
+		sourceColumn: primary_source_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_onset_age_unit_code
+		dataType: string
+		lineageTag: 6849a39e-c72e-4dd1-bf0e-f78e5c53e952
+		summarizeBy: none
+		sourceColumn: patient_onset_age_unit_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_age_group_code
+		dataType: string
+		lineageTag: 8691adb4-7cdf-42e3-8c58-9566a3821412
+		summarizeBy: none
+		sourceColumn: patient_age_group_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_sex_code
+		dataType: string
+		lineageTag: 46e0a4c9-e64d-47fc-94d9-1ffc88861647
+		summarizeBy: none
+		sourceColumn: patient_sex_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_report = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ipffj3dlbpxu3p6hnqbit54o4i-dvmqr5uylyfe3duezrav63hzqa.datawarehouse.fabric.microsoft.com", "lh_faers_gold"),
+				    dbo_fact_report = Source{[Schema="dbo",Item="fact_report"]}[Data]
+				in
+				    dbo_fact_report
+
+	annotation PBI_ResultType = Table
+

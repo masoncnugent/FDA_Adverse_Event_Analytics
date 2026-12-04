@@ -1,0 +1,64 @@
+table dim_drug
+	lineageTag: e5ca8769-2f91-4116-aa4a-cb1e61c3f015
+
+	column drug_key
+		dataType: string
+		isHidden
+		lineageTag: ed5caf7e-8ea9-454d-9c88-15a52ca2b2be
+		summarizeBy: none
+		sourceColumn: drug_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicinal_product_normalized
+		dataType: string
+		lineageTag: 887a56c0-d83c-4655-87c1-90331cfafce3
+		summarizeBy: none
+		sourceColumn: medicinal_product_normalized
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_substance_name
+		dataType: string
+		isHidden
+		lineageTag: edd57f30-cb4d-49e5-9ff9-aee1fb3a6ba3
+		summarizeBy: none
+		sourceColumn: active_substance_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_substance_normalized
+		dataType: string
+		lineageTag: 09c9b970-2aaf-4466-bb95-840569b73fca
+		summarizeBy: none
+		sourceColumn: active_substance_normalized
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicinal_product
+		dataType: string
+		lineageTag: 82059c2c-9ed6-4cea-95e5-f65a4c2e78ab
+		summarizeBy: none
+		sourceColumn: medicinal_product
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_drug = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ipffj3dlbpxu3p6hnqbit54o4i-dvmqr5uylyfe3duezrav63hzqa.datawarehouse.fabric.microsoft.com", "lh_faers_gold"),
+				    dbo_dim_drug = Source{[Schema="dbo",Item="dim_drug"]}[Data]
+				in
+				    dbo_dim_drug
+
+	annotation PBI_ResultType = Table
+

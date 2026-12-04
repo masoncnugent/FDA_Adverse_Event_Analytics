@@ -1,0 +1,50 @@
+table date_role_group
+	lineageTag: f5e3b0e2-9c08-4767-b71c-f7b20cc55258
+
+	calculationGroup
+
+		calculationItem 'Initial Received' = SELECTEDMEASURE()
+
+		calculationItem 'Latest Receipt' = ```
+				
+				    CALCULATE(
+				        SELECTEDMEASURE(),
+				        USERELATIONSHIP(
+				            dim_date[date_key],
+				            fact_report[receipt_date_key]
+				    )
+				)
+				```
+
+		calculationItem Transmission = ```
+				
+				    CALCULATE(
+				        SELECTEDMEASURE(),
+				        USERELATIONSHIP(
+				            dim_date[date_key],
+				            fact_report[transmission_date_key]
+				    )
+				)
+				```
+
+	column 'Date Role'
+		dataType: string
+		lineageTag: 4f3ddbbd-a06e-4a9a-bdee-d2ae549fbb7d
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 968cb6c0-5535-4e7d-9002-707fd376f484
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition date_role_group = calculationGroup
+		mode: import
+

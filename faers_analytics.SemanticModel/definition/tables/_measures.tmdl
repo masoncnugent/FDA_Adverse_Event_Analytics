@@ -1,0 +1,537 @@
+table _measures
+	lineageTag: 51f32291-e469-4693-9a69-10229babfc83
+
+	measure 'Report Count' =
+			
+			DISTINCTCOUNTNOBLANK(
+			    fact_report[report_version_id]
+			)
+		formatString: 0
+		displayFolder: Reports
+		lineageTag: 7dd91b87-a7b1-49ed-81c4-10d082819c0c
+
+	measure 'Report Count Containing Drug' =
+			
+			DISTINCTCOUNTNOBLANK(
+			    fact_report_drug[report_version_id]
+			)
+		formatString: 0
+		displayFolder: Drugs
+		lineageTag: 1dfbec0d-9f62-4511-96b7-6bd70ef0bd0c
+
+	measure 'Report Count Containing Reaction' =
+			
+			CALCULATE(
+			    DISTINCTCOUNTNOBLANK(
+			        fact_report_reaction[report_version_id]
+			    ),
+			    CROSSFILTER(
+			        fact_report[report_version_id],
+			        fact_report_drug[report_version_id],
+			        BOTH
+			    )
+			)
+		formatString: 0
+		displayFolder: Reactions
+		lineageTag: ce578eac-ef49-4bed-9eeb-dbbc3cee0235
+
+	measure 'Drug Outcome Chart Sort By Count' = ```
+			
+			    [Drug Outcome Table Count]
+			```
+		displayFolder: Drug Outcome Chart
+		lineageTag: b556c510-ecdc-40ec-bfed-98cd700fe9d6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Drug Outcome Chart Title' =
+			
+			VAR SelectedOutcome =
+			    SELECTEDVALUE(
+			        'report_outcome_group'[Report Outcome],
+			        "Total"
+			    )
+			
+			VAR BaseTitle =
+			    SWITCH(
+			        SelectedOutcome,
+			        "Total", "Report Count by Drug",
+			        SelectedOutcome & " by Drug"
+			    )
+			
+			VAR SelectedRole =
+			    SELECTEDVALUE(
+			        fact_report_drug[drug_role]
+			    )
+			
+			VAR RoleSuffix =
+			    IF(
+			        ISFILTERED(
+			            fact_report_drug[drug_role]
+			        ),
+			        IF(
+			            NOT ISBLANK(SelectedRole),
+			            " — " & SelectedRole & " Role",
+			            " — Selected Drug Roles"
+			        ),
+			        ""
+			    )
+			
+			RETURN
+			    BaseTitle & RoleSuffix
+		displayFolder: Drug Outcome Chart
+		lineageTag: 8c1d5a22-21b7-4383-95ee-fbb25276c18a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Drug Outcome Table Count' =
+			
+			VAR SelectedOutcome =
+			    SELECTEDVALUE(
+			        'report_outcome_group'[Report Outcome],
+			        "Total"
+			    )
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			
+			        SelectedOutcome IN { "Death Count", "Death Rate" },
+			            CALCULATE(
+			                [Report Count Containing Drug],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[involved_death] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN { "Follow-Up Count", "Follow-Up Rate" },
+			            CALCULATE(
+			                [Report Count Containing Drug],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[had_follow_up] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN {
+			            "Hospitalization Count",
+			            "Hospitalization Rate"
+			        },
+			            CALCULATE(
+			                [Report Count Containing Drug],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[involved_hospitalization] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN { "Serious Count", "Serious Rate" },
+			            CALCULATE(
+			                [Report Count Containing Drug],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[is_serious] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome = "Total",
+			            CALCULATE(
+			                [Report Count Containing Drug],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                )
+			            ),
+			
+			        BLANK()
+			    )
+		formatString: " #,0"
+		displayFolder: Drug Outcome Table
+		lineageTag: bda6eab7-2112-429a-a7ff-cfce5189d971
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Drug Outcome Table Rate' =
+			
+			VAR SelectedOutcome =
+			    SELECTEDVALUE(
+			        'report_outcome_group'[Report Outcome],
+			        "Total"
+			    )
+			
+			VAR Denominator =
+			    CALCULATE(
+			        [Report Count Containing Drug],
+			        REMOVEFILTERS(
+			            'report_outcome_group'[Report Outcome]
+			        )
+			    )
+			
+			VAR Numerator =
+			    SWITCH(
+			        TRUE(),
+			
+			        SelectedOutcome IN { "Death Count", "Death Rate" },
+			            CALCULATE(
+			                [Report Count Containing Drug],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[involved_death] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN { "Follow-Up Count", "Follow-Up Rate" },
+			            CALCULATE(
+			                [Report Count Containing Drug],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[had_follow_up] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN {
+			            "Hospitalization Count",
+			            "Hospitalization Rate"
+			        },
+			            CALCULATE(
+			                [Report Count Containing Drug],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[involved_hospitalization] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN { "Serious Count", "Serious Rate" },
+			            CALCULATE(
+			                [Report Count Containing Drug],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[is_serious] = TRUE()
+			                )
+			            ),
+			
+			        BLANK()
+			    )
+			
+			RETURN
+			    IF(
+			        SelectedOutcome = "Total",
+			        BLANK(),
+			        DIVIDE(
+			            Numerator,
+			            Denominator
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Drug Outcome Table
+		lineageTag: d97c2fca-7544-4639-a630-18c0f0f4d513
+
+	measure 'Reaction Outcome Table Count' =
+			
+			VAR SelectedOutcome =
+			    SELECTEDVALUE(
+			        'report_outcome_group'[Report Outcome],
+			        "Total"
+			    )
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			
+			        SelectedOutcome IN { "Death Count", "Death Rate" },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[involved_death] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN { "Follow-Up Count", "Follow-Up Rate" },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[had_follow_up] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN {
+			            "Hospitalization Count",
+			            "Hospitalization Rate"
+			        },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[involved_hospitalization] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN { "Serious Count", "Serious Rate" },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[is_serious] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome = "Total",
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                )
+			            ),
+			
+			        BLANK()
+			    )
+		formatString: #,0
+		displayFolder: Reaction Outcome Table
+		lineageTag: ba042386-c477-4e59-8a7c-da00ead0973d
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Reaction Outcome Table Rate' =
+			
+			VAR SelectedOutcome =
+			    SELECTEDVALUE(
+			        'report_outcome_group'[Report Outcome],
+			        "Total"
+			    )
+			
+			VAR Denominator =
+			    CALCULATE(
+			        [Report Count Containing Reaction],
+			        REMOVEFILTERS(
+			            'report_outcome_group'[Report Outcome]
+			        )
+			    )
+			
+			VAR Numerator =
+			    SWITCH(
+			        TRUE(),
+			
+			        SelectedOutcome IN { "Death Count", "Death Rate" },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[involved_death] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN { "Follow-Up Count", "Follow-Up Rate" },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[had_follow_up] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN {
+			            "Hospitalization Count",
+			            "Hospitalization Rate"
+			        },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[involved_hospitalization] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN { "Serious Count", "Serious Rate" },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[is_serious] = TRUE()
+			                )
+			            ),
+			
+			        BLANK()
+			    )
+			
+			RETURN
+			    IF(
+			        SelectedOutcome = "Total",
+			        BLANK(),
+			        DIVIDE(
+			            Numerator,
+			            Denominator
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Reaction Outcome Table
+		lineageTag: 231653a7-d6ad-4359-a9f2-bbb7c9f86bea
+
+	measure 'Reaction Outcome Chart Title' =
+			
+			VAR SelectedOutcome =
+			    SELECTEDVALUE(
+			        'report_outcome_group'[Report Outcome],
+			        "Total"
+			    )
+			
+			VAR BaseTitle =
+			    SWITCH(
+			        SelectedOutcome,
+			        "Total", "Report Count by Reaction",
+			        SelectedOutcome & " by Reaction"
+			    )
+			
+			VAR SelectedDrugRole =
+			    SELECTEDVALUE(
+			        fact_report_drug[drug_role]
+			    )
+			
+			VAR DrugRoleSuffix =
+			    IF(
+			        ISFILTERED(
+			            fact_report_drug[drug_role]
+			        ),
+			        IF(
+			            NOT ISBLANK(SelectedDrugRole),
+			            " in Reports Containing " &
+			                SelectedDrugRole &
+			                " Drugs",
+			            " in Reports Matching Selected Drug Roles"
+			        ),
+			        ""
+			    )
+			
+			RETURN
+			    BaseTitle & DrugRoleSuffix
+		displayFolder: Reaction Outcome Chart
+		lineageTag: da0d706e-48d3-4826-ac75-65e3e9665571
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reaction Outcome Chart Sort By Count' =
+			
+			VAR SelectedOutcome =
+			    SELECTEDVALUE(
+			        'report_outcome_group'[Report Outcome],
+			        "Total"
+			    )
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			
+			        SelectedOutcome IN { "Death Count", "Death Rate" },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[involved_death] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN { "Follow-Up Count", "Follow-Up Rate" },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[had_follow_up] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN {
+			            "Hospitalization Count",
+			            "Hospitalization Rate"
+			        },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[involved_hospitalization] = TRUE()
+			                )
+			            ),
+			
+			        SelectedOutcome IN { "Serious Count", "Serious Rate" },
+			            CALCULATE(
+			                [Report Count Containing Reaction],
+			                REMOVEFILTERS(
+			                    'report_outcome_group'[Report Outcome]
+			                ),
+			                KEEPFILTERS(
+			                    fact_report[is_serious] = TRUE()
+			                )
+			            ),
+			
+			        CALCULATE(
+			            [Report Count Containing Reaction],
+			            REMOVEFILTERS(
+			                'report_outcome_group'[Report Outcome]
+			            )
+			        )
+			    )
+		displayFolder: Reaction Outcome Chart
+		lineageTag: ed944b6d-01d5-4457-ba8e-aaba0e6ab030
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Placeholder
+		dataType: int64
+		formatString: 0
+		lineageTag: a9d7e283-ab12-43fa-ae7a-ea7cfe13fc26
+		summarizeBy: sum
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Placeholder = _t]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"Placeholder", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

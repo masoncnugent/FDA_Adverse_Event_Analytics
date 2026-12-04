@@ -1,0 +1,181 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "228e3a250a527d6e28e6",
+  "position": {
+    "x": 604.61538461538464,
+    "y": 0,
+    "z": 3000,
+    "height": 446.25,
+    "width": 675,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_reaction"
+                    }
+                  },
+                  "Property": "reaction_term_normalized"
+                }
+              },
+              "queryRef": "dim_reaction.reaction_term_normalized",
+              "nativeQueryRef": "Reaction",
+              "active": true,
+              "displayName": "Reaction"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Reaction Outcome Chart Sort By Count"
+                }
+              },
+              "queryRef": "_measures.Reaction Outcome Chart Sort By Count",
+              "nativeQueryRef": "Reaction Outcome Chart Sort By Count"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Report Count Containing Reaction"
+                }
+              },
+              "queryRef": "_measures.Report Count Containing Reaction",
+              "nativeQueryRef": "Report Count Containing Reaction"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_measures"
+                  }
+                },
+                "Property": "Reaction Outcome Chart Sort By Count"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Reaction Outcome Chart Title"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f644fbb6d3107231b294",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_reaction"
+              }
+            },
+            "Property": "reaction_term_normalized"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a121347727219b0ac472",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Reaction Outcome Chart Sort By Count"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d322558acb8250425ad7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Report Count Containing Reaction"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

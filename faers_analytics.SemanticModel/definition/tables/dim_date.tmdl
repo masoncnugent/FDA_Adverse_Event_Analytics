@@ -1,0 +1,111 @@
+table dim_date
+	lineageTag: 16d0025d-7cb6-4b04-a14c-1ed685ac81d2
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c86b55a7-9794-4aef-abc3-ae9f85dce992
+		summarizeBy: none
+		sourceColumn: date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 73b4d608-38ca-447c-b282-c86994afed65
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 72e2b3f0-a5b5-4546-b00c-bc1aed4fced1
+			defaultHierarchy: LocalDateTable_94b4aab4-8513-4c15-8e45-383181cd2abf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 65a95229-6ba9-444a-adf3-22028f8405a8
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 66abc856-61ec-424c-8a1e-2dc37a94a82c
+		summarizeBy: sum
+		sourceColumn: quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 155d3347-ba25-4324-aef2-9a6676dcfb76
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 9ba03487-ba24-45ac-b932-70d5ae18529b
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: c75edd40-ef57-4a3f-ae3f-4c58d11432f2
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c916974-844d-4320-9507-88d598f74fca
+		summarizeBy: sum
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 098d4fcb-a2a7-431b-ab7e-aa50baf1ea07
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: fc8a0b1f-13bf-4164-82f9-a2dc3c4b70ba
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ipffj3dlbpxu3p6hnqbit54o4i-dvmqr5uylyfe3duezrav63hzqa.datawarehouse.fabric.microsoft.com", "lh_faers_gold"),
+				    dbo_dim_date = Source{[Schema="dbo",Item="dim_date"]}[Data]
+				in
+				    dbo_dim_date
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,174 @@
+table fact_report_drug
+	lineageTag: b9e5372f-ceea-4ae6-a9ce-bdf4a08381ea
+
+	column report_version_id
+		dataType: string
+		isHidden
+		lineageTag: b1f4b365-2671-4a88-99f1-5a15ced77296
+		summarizeBy: none
+		sourceColumn: report_version_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_index
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aa6ae9f9-8a30-4e12-8d68-5364f0dd384d
+		summarizeBy: sum
+		sourceColumn: drug_index
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_key
+		dataType: string
+		isHidden
+		lineageTag: cbe855b2-f0f8-4356-af27-a2a8cd85ca5a
+		summarizeBy: none
+		sourceColumn: drug_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_substance_name
+		dataType: string
+		lineageTag: 4aa34bb8-1f44-46a1-ba26-381ffca155b2
+		summarizeBy: none
+		sourceColumn: active_substance_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_substance_normalized
+		dataType: string
+		lineageTag: 8b840b5f-e2a9-4431-8738-313af87fed8d
+		summarizeBy: none
+		sourceColumn: active_substance_normalized
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicinal_product
+		dataType: string
+		lineageTag: cf5e38b5-1e96-4185-a43c-29375500eb87
+		summarizeBy: none
+		sourceColumn: medicinal_product
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicinal_product_normalized
+		dataType: string
+		lineageTag: ea70bb96-1e13-4b9b-a3b5-cbc4af0c4052
+		summarizeBy: none
+		sourceColumn: medicinal_product_normalized
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_characterization
+		dataType: string
+		lineageTag: ef6d7060-3e7a-4af6-b3cc-f01e0eb1f788
+		summarizeBy: none
+		sourceColumn: drug_characterization
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_role
+		dataType: string
+		lineageTag: fa64cd04-57a1-4fe1-bde6-bffd58e21ea0
+		summarizeBy: none
+		sourceColumn: drug_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_indication
+		dataType: string
+		lineageTag: 70f1b20c-d8d5-44aa-bad5-a013fed66ecf
+		summarizeBy: none
+		sourceColumn: drug_indication
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_indication_normalized
+		dataType: string
+		lineageTag: 2f37e8a5-a014-4288-a1f8-dcb155fdbf7d
+		summarizeBy: none
+		sourceColumn: drug_indication_normalized
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_administration_route
+		dataType: string
+		lineageTag: 40dee6e3-3b2a-4d87-aa73-abf90219bb9f
+		summarizeBy: none
+		sourceColumn: drug_administration_route
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_dosage_text
+		dataType: string
+		lineageTag: b20c2077-965e-4175-902d-a5f72b317688
+		summarizeBy: none
+		sourceColumn: drug_dosage_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column action_drug
+		dataType: string
+		lineageTag: fde22648-3ef0-47c8-8576-98ebbe7ed366
+		summarizeBy: none
+		sourceColumn: action_drug
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_start_date
+		dataType: string
+		lineageTag: 19960a1d-4262-4454-894f-d6e57557236b
+		summarizeBy: none
+		sourceColumn: drug_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_end_date
+		dataType: string
+		lineageTag: 486ffda2-1e5d-4010-b6e5-5df4b21024af
+		summarizeBy: none
+		sourceColumn: drug_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column _source_file
+		dataType: string
+		lineageTag: b34fa729-813c-4197-8b17-978837f8f236
+		summarizeBy: none
+		sourceColumn: _source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column _silver_ingested_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 511745aa-7292-46a3-9362-5d3dea60113b
+		summarizeBy: none
+		sourceColumn: _silver_ingested_at
+
+		variation Variation
+			isDefault
+			relationship: f99e42e9-57fc-4522-9c45-fe8305b00f5a
+			defaultHierarchy: LocalDateTable_74646693-7678-4cef-a465-760a2c5314a0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_report_drug = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ipffj3dlbpxu3p6hnqbit54o4i-dvmqr5uylyfe3duezrav63hzqa.datawarehouse.fabric.microsoft.com", "lh_faers_gold"),
+				    dbo_fact_report_drug = Source{[Schema="dbo",Item="fact_report_drug"]}[Data]
+				in
+				    dbo_fact_report_drug
+
+	annotation PBI_ResultType = Table
+
