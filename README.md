@@ -64,7 +64,13 @@ I implemented a layered workflow to:
 
 ## 2. System architecture
 
-![FAERS end-to-end architecture diagram](assets/diagrams/architecture.png)
+<p align="center">
+  <img
+    src="assets/diagrams/architecture.png"
+    alt="FAERS end-to-end architecture diagram"
+    width="380"
+  />
+</p>
 
 *Architecture diagram to be added. Show source ZIP partitions → Fabric ingestion → Bronze ZIP storage → notebook extraction/staging → Silver Delta tables → Gold Delta tables → Power BI.*
 
