@@ -244,7 +244,8 @@ The source contains multiple *different* concepts of a fatal outcome. The report
 
 `death_evidence_reconciled` is an **exploratory combined indicator**, not a clinical adjudication of cause of death or proof of drug causality. Preserving the disagreement separately makes the data-quality issue auditable.
 
-![Death-indicator reconciliation](assets/screenshots/data-quality.png)
+![Death-indicator reconciliation](assets/screenshots/data-quality1.png)
+![Death-indicator reconciliation](assets/screenshots/data-quality2.png)
 
 *Screenshot to be added: show the derived flags and the source-data disagreement they reveal.*
 
@@ -260,7 +261,7 @@ The Overview page presents summary cards for reported outcomes (including seriou
 
 ### Drugs
 
-![Drugs report page](assets/screenshots/powerbi-page-2.png)
+![Drugs report page](assets/screenshots/powerbi-overview.png)
 
 The Drugs page provides a ranked drug chart and a detail table using normalized medicinal-product names. The report includes measures for drug-related report-version counts and outcome-specific counts/rates, with filters for **age group**, **drug role** (for example, suspect versus concomitant), and **report outcome**. It supports exploration of which drugs occur in the selected FAERS records; the co-occurrence of a drug and an outcome **must not be interpreted as causation**.
 
