@@ -14,7 +14,7 @@ Rather than flattening everything into one table, the implementation preserves r
   <img src="assets/screenshots/powerbi-overview.png" alt="FAERS Power BI report overview" width="760" />
 </p>
 
-*Power BI overview showing reported outcomes, demographic groupings, and a date-based trend.*
+*Power BI report Drugs page*
 
 > [!IMPORTANT]
 > **Interpretation and safety:** FAERS/openFDA consists of spontaneous adverse-event reports. Reports may be incomplete, duplicated or revised, affected by reporting bias, and missing information about how many patients used a drug. A report involving a drug and an event **does not establish that the drug caused the event**. Counts, percentages, and apparent patterns shown here are exploratory descriptions of *reported records*, not incidence estimates or comparative safety conclusions. This project is a technical portfolio, not a validated clinical or pharmacovigilance decision system.
@@ -114,7 +114,7 @@ openFDA drug/event bulk export manifest + ZIP archives
       Overview | Drugs | Reactions report
 ```
 
-The two notebooks are designed to run **in sequence**, after the required Bronze archives are available. The supplied notebook code establishes that dependency; whether the notebooks are currently invoked automatically by the ingestion pipeline must be checked against the separate pipeline definition.
+The two notebooks are designed to run **in sequence**, after the required Bronze archives are available. The supplied notebook code establishes that dependency.
 
 ### Fabric pipeline
 
@@ -124,13 +124,13 @@ The two notebooks are designed to run **in sequence**, after the required Bronze
 
 The `pl_faers_ingestion` pipeline is the ingestion portion of the system. The exported Fabric Data Pipeline definition is the source of truth for its exact activities, expressions, dependencies, and retries. The Bronze-to-Silver notebook separately discovers the `.json.zip` archives present in the Bronze destination, allowing the transformation logic to operate on the files actually staged there rather than relying on a manually assembled list of JSON files.
 
-The pipeline's Git-synchronized files can be inspected under [`fabric/pipelines/`](fabric/pipelines/). The exported `pipeline-content.json` should be reviewed for connector- or environment-specific details before reuse.
+The pipeline's Git-synchronized files can be inspected under [`fabric/pipelines/`](fabric/pipelines/). The exported `pipeline-content.json` should be reviewed for connector or environment-specific details before reuse.
 
 ## 3. Data ingestion and Bronze
 
 **Source:** [openFDA bulk data downloads](https://open.fda.gov/data/downloads/), particularly `drug/event` (human drug adverse events). An included FDA download manifest is dated **August 4, 2026** and identifies the drug-event export snapshot as **August 3, 2026**.
 
-The manifest describes a broader public source catalog, not a measured count of records ingested in this project. That snapshot lists **1,767 downloadable `drug/event` partitions and 20,692,690 source records**. These are **manifest totals, not this project's processed-row counts**; ingestion can select a smaller subset, and exported reports can later be updated.
+The manifest describes a broader public source catalog, not a measured count of records ingested in this project. That snapshot lists **1,767 downloadable `drug/event` partitions and 20,692,690 source records**. These are **manifest totals, not this project's processed-row counts**; ingestion can select a smaller subset, and exported reports can later be updated. For my run of the data, taking in only 3 of the 31 2026 Q1 data partitions, I ended up with 36,000 rows at the report grain level.
 
 ### Landing and extraction
 
@@ -285,7 +285,7 @@ The Drugs page provides a ranked drug chart and a detail table using normalized 
 
 The Reactions page provides a ranked chart and detail table of normalized MedDRA reaction terms. Measures include report counts containing a reaction and outcome-specific counts/rates, with age-group, drug-role, and report-outcome filtering. These visuals help explore **what reactions were reported** and how their associated records are distributed across the selected categories.
 
-**Semantic-model note:** The `.pbix` includes reporting objects such as outcome-group and date-role controls in addition to the six Gold Delta tables. The Power BI file is the authority for the final DAX measure definitions and active relationship configuration; this README describes the reporting intent rather than asserting independently validated calculation results.
+**Semantic-model note:** The `.pbix` includes reporting objects such as outcome-group and date-role controls in addition to the six Gold Delta tables. The Power BI file is the authority for the final DAX measure definitions and active relationship configuration.
 
 ## 7. Quality assurance and engineering decisions
 
@@ -342,23 +342,18 @@ Both notebooks write **managed Delta tables** using overwrite semantics, reload 
 | Gold managed Delta tables | **6** | `fact_report`, `fact_report_drug`, `fact_report_reaction`, `dim_drug`, `dim_reaction`, `dim_date` |
 | Power BI report pages | **3** | `Overview`, `Drugs`, `Reactions` in supplied PBIX |
 | openFDA drug-event manifest snapshot | **2026-08-03** | Manifest dated 2026-08-04 |
-| Partitions *listed in that manifest* | **1,767** | FDA source catalog; **not** confirmed processed |
-| Report records *listed in that manifest* | **20,692,690** | FDA source catalog; **not** confirmed processed |
+| Partitions *listed in that manifest* | **1,767** | FDA source catalog; 3 used in report |
+| Report records *listed in that manifest* | **20,692,690** | FDA source catalog; 36,000 used in report |
 
 ### Runtime metrics
 
-The uploaded notebook exports contain **code but no saved execution outputs**. Therefore, this README does **not** claim specific processed-row counts, successful validation totals, or measured pipeline runtimes that the files cannot substantiate. The notebooks print those metrics when executed:
-
-| Useful metric | Where to obtain it |
+| Useful metric | Counts |
 |---|---|
-| Number of Bronze ZIPs and extracted JSON files | `nb_bronze_to_silver` output from the staging/extraction cell |
-| Ingested report-version rows | `nb_bronze_to_silver` report explosion output |
-| Silver report, drug, and reaction row counts | Bronze → Silver notebook's Silver table count output |
-| Gold table row counts | Silver → Gold notebook's persisted-table verification output |
-| Duplicate, orphan, and reconciliation counts | Notebook QA logs |
-| Ingestion run duration and result | Fabric Data Pipeline run history |
-
-*Add actual measured values here after running the project and retaining the results; do not substitute the FDA manifest's global totals for processed data.*
+| Number of Bronze ZIPs and extracted JSON files | 3 ZIPS extracting into 3 JSON files |
+| Ingested report-version rows | 36,000 rows |
+| Silver report, drug, and reaction row counts | 36,000, 171,846, and 121,461 rows |
+| Gold table row counts | 36,000, 171,846, and 121,461 rows |
+| Duplicate, orphan, and reconciliation counts | 0 duplicate, orphan, or reconciled reports |
 
 ## 9. Repository structure
 
@@ -373,6 +368,7 @@ FDA_Adverse_Event_Analytics/
 │   │       ├── .platform
 │   │       └── pipeline-content.json
 │   ├── notebooks/
+│   │   ├─  gold_column_rename_map.csv
 │   │   ├── nb_bronze_to_silver.Notebook/
 │   │   │   ├── .platform
 │   │   │   └── notebook-content.py
@@ -388,8 +384,6 @@ FDA_Adverse_Event_Analytics/
     ├── screenshots/       # Report and Fabric screenshots
     └── diagrams/          # Architecture and data-model diagrams
 ```
-
-The layout above reflects the intended workspace/Git organization shown during development; the exact generated folder names should be taken from the current repository. Additional documentation and a source-field rename map may be placed in `docs/` if included in the published repository.
 
 ### Notebook guide
 
@@ -438,8 +432,6 @@ The notebooks contain environment-specific Fabric workspace/Lakehouse references
 - Add automated partition selection, checkpoints, and idempotent incremental loads.
 - Expand unit/integration tests with small synthetic FAERS samples and expected output counts.
 - Add stronger standard drug-identity mapping and quality reports for missing or ambiguous fields.
-- Publish independently verified pipeline-performance metrics and a reproducible validation summary.
-- Add deployment documentation or CI/CD checks for synchronized Fabric definitions.
 
 ## 12. References
 
