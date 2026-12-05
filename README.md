@@ -11,7 +11,7 @@ Rather than flattening everything into one table, the implementation preserves r
 **Delivered artifacts:** 2 transformation notebooks · 3 managed Silver tables · 6 managed Gold tables · 3 Power BI report pages (**Overview**, **Drugs**, **Reactions**)
 
 <p align="center">
-  <img src="assets/screenshots/powerbi-overview.png" alt="FAERS Power BI report overview" width="760" />
+  <img src="assets/screenshots/powerbi-overview.png" alt="FAERS Power BI report overview" width="100%" />
 </p>
 
 *Power BI report Drugs page*
@@ -119,7 +119,7 @@ The two notebooks are designed to run **in sequence**, after the required Bronze
 ### Fabric pipeline
 
 <p align="center">
-  <img src="assets/screenshots/fabric-pipeline.png" alt="Fabric pipeline canvas" width="760" />
+  <img src="assets/screenshots/fabric-pipeline.png" alt="Fabric pipeline canvas" width="100%" />
 </p>
 
 The `pl_faers_ingestion` pipeline is the ingestion portion of the system. The exported Fabric Data Pipeline definition is the source of truth for its exact activities, expressions, dependencies, and retries. The Bronze-to-Silver notebook separately discovers the `.json.zip` archives present in the Bronze destination, allowing the transformation logic to operate on the files actually staged there rather than relying on a manually assembled list of JSON files.
@@ -152,7 +152,7 @@ The Bronze-to-Silver notebook then:
 The staging directories are recreated for each run; they are **temporary working storage**, while the raw ZIP archives remain the separate Bronze source. Both Silver and Gold managed tables are written using Delta `overwrite` with schema overwrite, so this implementation is a **full-rebuild workflow**, not a documented incremental merge/upsert implementation.
 
 <p align="center">
-  <img src="assets/screenshots/bronze-files.png" alt="Bronze Lakehouse files and export partitions" width="760" />
+  <img src="assets/screenshots/bronze-files.png" alt="Bronze Lakehouse files and export partitions" width="100%" />
 </p>
 
 **Design rationale:** preserving the original archives makes it possible to inspect source documents and rerun transformations, while retaining source-file paths downstream helps trace suspicious records back to their input files.
@@ -188,7 +188,7 @@ The indexed drug and reaction rows use `posexplode`, preserving the ordinal `dru
 - Date strings in `yyyyMMdd` form are parsed into `receipt_date`, `received_date`, and `transmission_date`.
 
 <p align="center">
-  <img src="assets/screenshots/silver-tables.png" alt="Silver tables or example parsed records" width="760" />
+  <img src="assets/screenshots/silver-tables.png" alt="Silver tables or example parsed records" width="100%" />
 </p>
 
 ## 5. Gold: analytical model
@@ -251,10 +251,10 @@ The source contains multiple *different* concepts of a fatal outcome. The report
 `death_evidence_reconciled` is an **exploratory combined indicator**, not a clinical adjudication of cause of death or proof of drug causality. Preserving the disagreement separately makes the data-quality issue auditable.
 
 <p align="center">
-  <img src="assets/screenshots/data-quality1.png" alt="Death-indicator reconciliation" width="760" />
+  <img src="assets/screenshots/data-quality1.png" alt="Death-indicator reconciliation" width="100%" />
 </p>
 <p align="center">
-  <img src="assets/screenshots/data-quality2.png" alt="Death-indicator reconciliation" width="760" />
+  <img src="assets/screenshots/data-quality2.png" alt="Death-indicator reconciliation" width="100%" />
 </p>
 
 ## 6. Power BI report
@@ -264,7 +264,7 @@ The supplied Power BI report contains **three pages**, providing multiple views 
 ### Overview
 
 <p align="center">
-  <img src="assets/screenshots/powerbi-page-1.png" alt="Overview report page" width="760" />
+  <img src="assets/screenshots/powerbi-page-1.png" alt="Overview report page" width="100%" />
 </p>
 
 The Overview page presents summary cards for reported outcomes (including serious reports, death, hospitalization, and follow-up categories), an age-group bar chart, and a monthly line chart segmented by report-outcome group. A date-role selector permits a date-oriented view of the reporting history. These are **counts or proportions of records in the selected reporting context**, not population-level adverse-event rates.
@@ -272,7 +272,7 @@ The Overview page presents summary cards for reported outcomes (including seriou
 ### Drugs
 
 <p align="center">
-  <img src="assets/screenshots/powerbi-overview.png" alt="Drugs report page" width="760" />
+  <img src="assets/screenshots/powerbi-overview.png" alt="Drugs report page" width="100%" />
 </p>
 
 The Drugs page provides a ranked drug chart and a detail table using normalized medicinal-product names. The report includes measures for drug-related report-version counts and outcome-specific counts/rates, with filters for **age group**, **drug role** (for example, suspect versus concomitant), and **report outcome**. It supports exploration of which drugs occur in the selected FAERS records; the co-occurrence of a drug and an outcome **must not be interpreted as causation**.
@@ -280,7 +280,7 @@ The Drugs page provides a ranked drug chart and a detail table using normalized 
 ### Reactions
 
 <p align="center">
-  <img src="assets/screenshots/powerbi-page-3.png" alt="Reactions report page" width="760" />
+  <img src="assets/screenshots/powerbi-page-3.png" alt="Reactions report page" width="100%" />
 </p>
 
 The Reactions page provides a ranked chart and detail table of normalized MedDRA reaction terms. Measures include report counts containing a reaction and outcome-specific counts/rates, with age-group, drug-role, and report-outcome filtering. These visuals help explore **what reactions were reported** and how their associated records are distributed across the selected categories.
@@ -328,7 +328,7 @@ Both notebooks write **managed Delta tables** using overwrite semantics, reload 
 5. **Validate risky input handling.** Archive integrity checks and path-traversal protection are included before extracting downloaded ZIP files.
 
 <p align="center">
-  <img src="assets/screenshots/validation-output.png" alt="Example validation output" width="760" />
+  <img src="assets/screenshots/validation-output.png" alt="Example validation output" width="100%" />
 </p>
 
 ## 8. Results and project scope
