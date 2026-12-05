@@ -196,7 +196,7 @@ The indexed drug and reaction rows use `posexplode`, preserving the ordinal `dru
 The Silver-to-Gold notebook builds six managed Delta tables for analytical use:
 
 <p align="center">
-  <img src="assets/diagrams/star-schema.png" alt="Gold model / Power BI relationships" width="720" />
+  <img src="assets/diagrams/star-schema.png" alt="Gold model / Power BI relationships" width="100%" />
 </p>
 
 | Gold table | Type | Grain / purpose |
